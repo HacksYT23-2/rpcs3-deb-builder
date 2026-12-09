@@ -52,3 +52,7 @@ Set `ARCH=arm64` for an ARM build.
 - This repo contains no PS3 firmware or game files.
 - The AppImages come from the official [RPCS3 Linux builds](https://github.com/RPCS3/rpcs3-binaries-linux).
 - RPCS3 is GPLv2 and belongs to its authors: [RPCS3/rpcs3](https://github.com/RPCS3/rpcs3)
+
+## License
+
+The scripts and workflow in this repo are licensed under the [MIT License](LICENSE). RPCS3 itself is licensed separately under GPLv2.
