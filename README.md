@@ -1,43 +1,54 @@
 # rpcs3-deb-builder
 
-Unofficial script that repackages an RPCS3 AppImage into a .deb. Not affiliated with RPCS3.
+Unofficial, automatically built `.deb` packages of [RPCS3](https://rpcs3.net) for Debian/Ubuntu-based Linux. Not affiliated with RPCS3.
 
-## Requirements
-- Debian/Ubuntu-based Linux
-- An RPCS3 AppImage from https://rpcs3.net
+## Install
 
-## Download
-Grab the scripts directly:
+1. Download the latest `.deb` for your architecture from the [Releases](https://github.com/HacksYT23-2/rpcs3-deb-builder/releases) page:
+   - `amd64` for most PCs
+   - `arm64` for ARM devices
+
+2. Install it:
+
+   ```bash
+   sudo apt install ./rpcs3_*_amd64.deb
+   ```
+
+   For example: `sudo apt install ./rpcs3_0.0.44+20697_amd64.deb`. Use `arm64` in the filename if you downloaded the ARM build.
+
+## Update
+
+New releases are published automatically. To update, download the newest `.deb` and install it the same way. The package does not update itself.
+
+## Uninstall
 
 ```bash
-wget https://raw.githubusercontent.com/HacksYT23-2/rpcs3-deb-builder/main/make-rpcs3-deb.sh
+sudo apt remove rpcs3
 ```
 
-Or clone the whole repo:
+## How it works
+
+A GitHub Actions workflow runs daily at 06:00 UTC and checks the latest upstream RPCS3 Linux release. If that version hasn't been packaged yet, it:
+
+1. Downloads the official RPCS3 AppImage (amd64, plus arm64 when available)
+2. Repackages it into a `.deb` with `make-rpcs3-deb.sh`
+3. Publishes it as a new release
+
+You can also trigger a build manually from the Actions tab.
+
+## Build it yourself
 
 ```bash
 git clone https://github.com/HacksYT23-2/rpcs3-deb-builder.git
 cd rpcs3-deb-builder
-```
-
-## One-step install
-Builds the .deb and installs it (run as your normal user, not root):
-
-```bash
-chmod +x install.sh make-rpcs3-deb.sh
-./install.sh ./rpcs3.AppImage 0.0.1
-```
-
-## Build only
-```bash
 chmod +x make-rpcs3-deb.sh
 ./make-rpcs3-deb.sh ./rpcs3.AppImage 0.0.1
-sudo apt install ./rpcs3_0.0.1_amd64.deb
 ```
 
-Set `ARCH=arm64` for the ARM build.
+Set `ARCH=arm64` for an ARM build.
 
 ## Notes
-- This repo contains no RPCS3 binaries, PS3 firmware, or game files. You supply the AppImage yourself.
-- RPCS3 is GPLv2 and belongs to its respective authors: https://github.com/RPCS3/rpcs3
-- The package does not auto-update. Rebuild it to get a newer RPCS3 version.
+
+- This repo contains no PS3 firmware or game files.
+- The AppImages come from the official [RPCS3 Linux builds](https://github.com/RPCS3/rpcs3-binaries-linux).
+- RPCS3 is GPLv2 and belongs to its authors: [RPCS3/rpcs3](https://github.com/RPCS3/rpcs3)
